@@ -65,7 +65,7 @@ normative:
 
 informative:
    I-D.draft-gray-plants-mtc-ldp:
-
+   RFC5035:
 ...
 
 --- abstract
@@ -386,14 +386,17 @@ CA has been decommissioned.  Deployments therefore need an archival plan for log
 published tree heads for an appropriate period, including after the issuing CA has been
 decommissioned.
 
-The archival plan should account for the application's intended verification horizon and
-identify the verification inputs required by its certificate representation and
-application validation policy. Depending on that policy, these may include historical
-certificate-status evidence, application-specific authorization evidence, and trusted
-timestamp or preservation evidence. The plan should identify the parties responsible for
-preserving these inputs and making them available for the required period, including
-continuity when an issuer or archive service is retired. This guidance does not extend
-certificate validity or change certificate validation requirements.
+What needs to be retained depends on the certificate representation.  A standalone MTC is
+verified with the cosigner keys that the relying party trusted, so the plan needs to keep
+those keys, and the cosigner requirements that applied, available after a cosigner or the
+CA has been retired.  A landmark-relative certificate instead depends on the landmark subtree
+that contains its entry, which a later verifier may no longer hold.
+
+Where the signature format identifies the signing certificate by hash, for example with
+the signing-certificate-v2 attribute {{RFC5035}}, the plan should retain the certificate
+exactly as it was signed over.  A certificate built later from log data for the same
+entry, in a different representation or with a different set of cosignatures, is valid but
+does not match that hash.
 
 ## Private PKI PQC Migration with Downgrade Resistance
 
