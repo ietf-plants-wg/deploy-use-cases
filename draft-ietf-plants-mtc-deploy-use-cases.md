@@ -205,7 +205,7 @@ frequency of certificate signing requests and acceptable issuance latency.
 
 # Use cases
 
-## Verification of LandMark-Relative Merkle Tree Certificates outside the WebPKI
+## Verification of Landmark-Relative Merkle Tree Certificates outside the WebPKI
 
 Merkle Tree Certificates which only contain the inclusion proof
 to a signed tree head can only be verified when the verifier contains the
